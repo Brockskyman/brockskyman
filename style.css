@@ -1,0 +1,216 @@
+:root {
+  color-scheme: dark;
+  background: #000;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100%;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+}
+
+.scene::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  background: radial-gradient(ellipse at center, rgba(11, 17, 30, 0.38), transparent 58%);
+  pointer-events: none;
+}
+
+.artwork {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(86vmin, 760px);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  place-items: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: default;
+  isolation: isolate;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.artwork-window {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.artwork-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: auto;
+  height: 104%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.52;
+  filter: blur(15px) saturate(1.7);
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse 34% 18% at 23% 27%, rgba(44, 224, 242, 0.55), transparent 72%),
+    radial-gradient(ellipse 32% 20% at 76% 34%, rgba(83, 124, 255, 0.48), transparent 72%),
+    radial-gradient(ellipse 29% 18% at 65% 78%, rgba(203, 76, 255, 0.43), transparent 72%),
+    conic-gradient(from 10deg, rgba(43, 148, 255, 0.24), rgba(49, 222, 238, 0.48), rgba(108, 92, 255, 0.38), rgba(239, 91, 184, 0.32), rgba(255, 170, 79, 0.3), rgba(43, 148, 255, 0.24));
+  animation: aura-breathe 5.8s ease-in-out infinite alternate;
+  transition: opacity 420ms ease, filter 420ms ease, scale 420ms ease;
+  pointer-events: none;
+}
+
+.artwork-aura::before,
+.artwork-aura::after {
+  position: absolute;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.artwork-aura::before {
+  inset: 6%;
+  background: conic-gradient(
+    from 60deg,
+    transparent 0deg,
+    rgba(48, 225, 249, 0.78) 34deg,
+    transparent 70deg,
+    rgba(103, 119, 255, 0.7) 122deg,
+    transparent 162deg,
+    rgba(216, 79, 245, 0.7) 208deg,
+    transparent 250deg,
+    rgba(255, 141, 91, 0.54) 302deg,
+    transparent 342deg
+  );
+  filter: blur(7px);
+  mask: radial-gradient(circle, transparent 46%, #000 51%, #000 66%, transparent 75%);
+  animation: aura-turn 23s linear infinite;
+}
+
+.artwork-aura::after {
+  inset: 18%;
+  background:
+    radial-gradient(ellipse 54% 14% at 50% 0%, rgba(53, 225, 248, 0.5), transparent 75%),
+    radial-gradient(ellipse 52% 15% at 100% 51%, rgba(107, 113, 255, 0.45), transparent 73%),
+    radial-gradient(ellipse 56% 14% at 48% 100%, rgba(215, 81, 242, 0.43), transparent 75%),
+    radial-gradient(ellipse 50% 14% at 0% 48%, rgba(248, 138, 99, 0.34), transparent 72%);
+  filter: blur(8px);
+  animation: aura-shift 8.5s ease-in-out infinite alternate;
+}
+
+.artwork-glow,
+.artwork-art {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.artwork-glow {
+  z-index: 0;
+  opacity: 0.36;
+  filter: blur(15px) brightness(1.35) saturate(1.58);
+  mix-blend-mode: screen;
+  transform: scale(1.012);
+  pointer-events: none;
+  transition: opacity 420ms ease, filter 420ms ease;
+}
+
+.artwork-art {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  filter: brightness(1) saturate(1.02);
+  transform: translateZ(18px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 520ms cubic-bezier(0.2, 0.75, 0.2, 1), filter 420ms ease;
+}
+
+.artwork.is-awake .artwork-aura {
+  opacity: 0.84;
+  filter: blur(10px) saturate(1.9);
+  scale: 1.045;
+}
+
+.artwork.is-awake .artwork-glow {
+  opacity: 0.72;
+  filter: blur(20px) brightness(1.58) saturate(1.85);
+}
+
+.artwork.is-awake .artwork-art {
+  filter: brightness(1.11) saturate(1.14);
+  transform: translateZ(28px) scale(1.014) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+}
+
+@keyframes aura-breathe {
+  from { opacity: 0.38; }
+  to { opacity: 0.68; }
+}
+
+@keyframes aura-shift {
+  from { transform: rotate(-8deg) scale(0.94); }
+  to { transform: rotate(9deg) scale(1.05); }
+}
+
+@keyframes aura-turn {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .artwork-art {
+    transform: none !important;
+  }
+}
